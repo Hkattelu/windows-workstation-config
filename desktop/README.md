@@ -5,7 +5,11 @@ game windows. It leaves explicitly marked `--agent-background` and
 `addons/agent_background/launch.tscn` runs alone. Ordinary, readable command
 lines are treated as player runs and placed maximized on workspace 1. If a
 process's command line cannot be read, it leaves the window unchanged. The
-helper never repositions existing windows at startup or requests focus.
+helper never repositions existing windows at startup or requests focus. Some
+Godot projects create their window unfocusable and later make it focusable;
+GlazeWM may miss the initial manage event, so normal player launches still need
+end-to-end verification. If GlazeWM never manages the window, this helper will
+not resize it.
 
 This is placement, not a universal mouse-capture prevention system. A game can
 capture the pointer after startup. Agents must use the project's existing quiet
