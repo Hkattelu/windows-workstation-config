@@ -22,7 +22,7 @@ glazewm:
 bars:
   work-bar:
     enabled: true
-    screens: ['*']
+    screens: ['primary']
     class_name: "yasb-bar"
     style: "bar"
     context_menu: true
@@ -42,6 +42,69 @@ bars:
       always_on_top: true
       windows_app_bar: true
       hide_on_fullscreen: true
+      auto_hide: false
+    dimensions:
+      width: "100%"
+      height: 40
+    padding:
+      top: 0
+      left: 0
+      bottom: 0
+      right: 0
+    layouts:
+      left:
+        alignment: "left"
+        stretch: true
+      center:
+        alignment: "center"
+        stretch: true
+      right:
+        alignment: "right"
+        stretch: true
+    widgets:
+      left:
+        - "home"
+        - "glazewm_workspaces"
+        - "glazewm_tiling_direction"
+      center:
+        - "taskbar"
+      right:
+        - "media_lite"
+        - "codex_usage"
+        - "dnd"
+        - "cpu"
+        - "memory"
+        - "gpu"
+        - "microphone"
+        - "volume"
+        - "wifi"
+        - "bluetooth"
+        - "battery"
+        - "systray"
+        - "clock"
+
+  secondary-bar:
+    enabled: true
+    screens: ['*']
+    class_name: "yasb-bar"
+    style: "bar"
+    context_menu: true
+    alignment:
+      position: "bottom"
+      align: "center"
+    animation:
+      enabled: true
+      duration: 180
+      type: "fade"
+    blur_effect:
+      enabled: false
+      dark_mode: true
+      round_corners: false
+      border_color: "None"
+    window_flags:
+      always_on_top: true
+      windows_app_bar: true
+      hide_on_fullscreen: false
       auto_hide: false
     dimensions:
       width: "100%"
