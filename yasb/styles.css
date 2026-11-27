@@ -739,3 +739,9 @@ QToolTip,
   background-color: #8eafaa;
   border-color: #8eafaa;
 }
+
+/* Media Lite popup and Windows icon font. */
+.media-lite-menu { background-color: #1a2227; border: 1px solid #3c494f; border-radius: 8px; min-width: 280px; }
+.media-lite-menu .btn, .media-lite-menu .volume-button { font-family: "Segoe Fluent Icons"; font-size: 16px; color: #e3e9e6; min-width: 32px; min-height: 32px; }
+.media-lite-menu .btn:hover, .media-lite-menu .volume-button:hover { background-color: #3c494f; }
+.media-lite-widget .title, .media-lite-widget .artist { color: #e3e9e6; }

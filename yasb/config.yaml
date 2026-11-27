@@ -69,6 +69,7 @@ bars:
       center:
         - "taskbar"
       right:
+        - "media_lite"
         - "codex_usage"
         - "dnd"
         - "cpu"
@@ -216,6 +217,18 @@ widgets:
         on_middle: "do_nothing"
         on_right: "do_nothing"
 
+  media_lite:
+    type: "yasb.media_lite.MediaWidget"
+    options:
+      show_thumbnail: true
+      show_title: true
+      show_artist: false
+      max_label_size: 18
+      media_menu:
+        alignment: right
+        direction: up
+        offset_top: 6
+        border_color: "#303b40"
   codex_usage:
     type: "yasb.codex_usage.CodexUsageWidget"
     options:
