@@ -745,3 +745,14 @@ QToolTip,
 .media-lite-menu .btn, .media-lite-menu .volume-button { font-family: "Segoe Fluent Icons"; font-size: 16px; color: #e3e9e6; min-width: 32px; min-height: 32px; }
 .media-lite-menu .btn:hover, .media-lite-menu .volume-button:hover { background-color: #3c494f; }
 .media-lite-widget .title, .media-lite-widget .artist { color: #e3e9e6; }
+/* Give popup content room to breathe. */
+.cpu-popup .header, .memory-popup .header, .gpu-popup .header { padding: 10px 12px 8px 12px; }
+.cpu-popup .graph-title, .memory-popup .graph-title, .gpu-popup .graph-title { padding: 4px 12px; }
+.cpu-popup .graph-container, .memory-popup .graph-container, .gpu-popup .graph-container { padding: 0 12px 4px 12px; }
+.cpu-popup .stats, .memory-popup .stats, .gpu-popup .stats { padding: 4px 7px 9px 7px; }
+.codex-usage-menu .header { padding: 12px 16px; }
+.codex-usage-menu .section, .codex-usage-menu .page { padding: 12px 16px; }
+.codex-usage-menu .page-nav { padding: 7px 16px; }
+.media-lite-menu .header { padding: 16px 16px 0 16px; }
+.media-lite-menu .controls { padding: 16px; }
+.media-lite-menu .artist { margin-top: 4px; margin-bottom: 12px; }
