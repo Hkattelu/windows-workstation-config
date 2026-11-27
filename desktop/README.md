@@ -28,3 +28,20 @@ Do not restart game editors or touch existing game windows to apply a change.
 Run `powershell -NoProfile -File desktop/Test-PreviewGuard.ps1` for the focused
 classification and placement-command checks. These do not prove input behavior
 or replace a manual playtest.
+
+## Window shortcuts on Himan's two-monitor desktop
+
+- Left Alt + Left Shift + Left: move the focused window to workspace 4. If
+  another non-minimized ordinary window is there, place it on the left half and
+  the focused window on the right half. Otherwise maximize the focused window.
+  Existing Godot/Unity game windows are not moved as side-by-side companions.
+- Left Alt + Left Shift + G: move the focused window to the upper-right quarter
+  of workspace 4 as a preview. It does not rearrange the other windows.
+- Left Alt + Left Shift + Right: move the focused window to workspace 1 and
+  maximize it.
+
+`window-shortcuts.ps1` calculates sizes from the current destination monitor's
+working rectangle and addresses windows by ID. Its installed copy is alongside
+`preview-guard.ps1`. `Test-WindowShortcuts.ps1` verifies the placement decisions
+and command order without moving any open windows; user key presses and actual
+window rendering still require a live test.
