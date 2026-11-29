@@ -287,15 +287,14 @@
   border-color: var(--border);
 }
 
-.codex-usage .widget-name {
-  color: var(--text);
+.codex-usage QLabel,
+.codex-usage-menu QLabel {
+  font-family: "Segoe UI Variable Text", "Segoe UI";
   font-size: 12px;
-  font-weight: 650;
+  font-weight: 400;
 }
 
 .codex-usage .allowance {
-  font-family: "Cascadia Mono", "Consolas";
-  font-size: 11px;
   color: var(--text-dim);
   margin-left: 8px;
 }
@@ -415,14 +414,8 @@ QToolTip,
   border-top-right-radius: 8px;
 }
 
-.codex-usage-menu .header .text {
-  font-size: 15px;
-  font-weight: 700;
-}
-
 .codex-usage-menu .page-indicator {
   color: var(--text-dim);
-  font-size: 11px;
 }
 
 .codex-usage-menu .page-nav {
@@ -431,8 +424,8 @@ QToolTip,
 }
 
 .codex-usage-menu .page-stack {
-  min-height: 168px;
-  max-height: 168px;
+  min-height: 176px;
+  max-height: 176px;
 }
 
 .codex-usage-menu .page {
@@ -443,10 +436,11 @@ QToolTip,
   padding: 8px 14px;
 }
 
+.codex-usage-menu .header .text,
 .codex-usage-menu .section .title,
 .codex-usage-menu .section-title {
   color: var(--text);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .codex-usage-menu .section .title {
@@ -470,12 +464,39 @@ QToolTip,
 .codex-usage-menu .reset-credit-expiration,
 .codex-usage-menu .empty-state {
   color: var(--text-dim);
-  font-size: 11px;
 }
 
 .codex-usage-menu .section .remaining {
   color: #c4ddd6;
-  font-weight: 700;
+}
+
+.codex-usage-menu .allowance-table {
+  margin-top: 7px;
+}
+
+.codex-usage-menu .usage-table {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 0 8px;
+}
+
+.codex-usage-menu .usage-table .name,
+.codex-usage-menu .usage-table .value,
+.codex-usage-menu .usage-table .remaining,
+.codex-usage-menu .usage-table .reset,
+.codex-usage-menu .usage-table .date {
+  padding: 4px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.codex-usage-menu .usage-table .name {
+  color: var(--text-dim);
+}
+
+.codex-usage-menu .usage-table .reset,
+.codex-usage-menu .usage-table .date {
+  color: var(--text);
 }
 
 .codex-usage-menu .section .progress {
@@ -509,9 +530,6 @@ QToolTip,
 
 .codex-usage-menu .details .credits {
   color: #c4ddd6;
-  font-family: "Cascadia Mono", "Consolas";
-  font-size: 16px;
-  font-weight: 700;
 }
 
 .codex-usage-menu .details .status.stale {

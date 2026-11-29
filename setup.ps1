@@ -190,9 +190,18 @@ $yasbConfig = Join-Path $yasbConfigDir 'config.yaml'
 $glazeConfig = Join-Path $glazeConfigDir 'config.yaml'
 $codexProxyInstaller = Join-Path $repoRoot 'yasb\Install-CodexUsageProxy.ps1'
 $codexWidgetCommand = & $codexProxyInstaller -ConfigDirectory $yasbConfigDir -CodexPath $codex
+$codexWidgetInstaller = Join-Path $repoRoot 'yasb\Install-YasbCodexWidget.ps1'
+$codexWidgetType = 'yasb.codex_usage.CodexUsageWidget'
+$codexAllowanceLabel = '{primary_remaining}%'
+if (& $codexWidgetInstaller -YasbcPath $yasbc -RestartRunning:(-not $NoRestart)) {
+    $codexWidgetType = 'yasb.workstation_codex.WorkstationCodexUsageWidget'
+    $codexAllowanceLabel = '{primary_display}'
+}
 
 Write-TemplatedFile (Join-Path $repoRoot 'yasb\config.yaml') $yasbConfig @{
     '__CODEX_USAGE_COMMAND__' = $codexWidgetCommand.Replace('\', '/')
+    '__CODEX_WIDGET_TYPE__' = $codexWidgetType
+    '__CODEX_ALLOWANCE_LABEL__' = $codexAllowanceLabel
 }
 Write-TemplatedFile (Join-Path $repoRoot 'yasb\styles.css') (Join-Path $yasbConfigDir 'styles.css')
 Write-TemplatedFile (Join-Path $repoRoot 'glazewm\config.yaml') $glazeConfig @{

@@ -27,7 +27,7 @@ Workspace shortcuts use left Alt so right Alt/AltGr remains available:
 
 The YASB bar replaces the visible Windows taskbar. Its two workflow widgets are:
 
-- Codex shows the time window and the percentage of included usage remaining. Left-click opens the credit balance, reset timing, and any banked resets. Middle-click refreshes.
+- Codex shows the percentage of included usage remaining. At 0%, it shows the time until reset. Left-click opens the credit balance, reset timing, and any banked resets. Middle-click refreshes.
 - `FOCUS`: Windows Do Not Disturb. Left-click toggles it, middle-click reveals the state name, and right-click cycles Off → Priority → Alarms.
 
 The bar includes `WIFI` for Windows Wi-Fi settings, `BT` for the Bluetooth
@@ -78,6 +78,8 @@ The script backs up every overwritten settings file beside the original, resolve
 ## Codex widget requirement
 
 The Codex widget uses the installed Codex CLI and its existing ChatGPT login. Setup builds a small adapter with Windows .NET Framework so YASB can display the decimal credit balance returned by Codex. The adapter runs the CLI's app server over standard I/O and leaves authentication to Codex. If the entire widget shows dashes, open Codex, sign in, and middle-click the widget to refresh. The credit field can also be unavailable independently of the allowance.
+
+Setup adds the countdown and popup table widget to YASB 2.0.7's bundled Python archive and saves a backup next to it. If the archive is replaced by a reinstall or update, rerun setup. For other YASB versions, setup configures the built-in percentage widget.
 
 
 ## Layout

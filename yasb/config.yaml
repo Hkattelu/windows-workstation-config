@@ -293,9 +293,9 @@ widgets:
         offset_top: 6
         border_color: "#303b40"
   codex_usage:
-    type: "yasb.codex_usage.CodexUsageWidget"
+    type: "__CODEX_WIDGET_TYPE__"
     options:
-      label: '<span class="widget-name">Codex</span><span class="allowance">{primary_window} {primary_remaining}%</span><span class="stale">{stale}</span>'
+      label: '<span class="widget-name">Codex</span><span class="allowance">__CODEX_ALLOWANCE_LABEL__</span><span class="stale">{stale}</span>'
       label_alt: ""
       codex_path: "__CODEX_USAGE_COMMAND__"
       update_interval: 60
