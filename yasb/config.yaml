@@ -295,30 +295,22 @@ widgets:
   codex_usage:
     type: "yasb.codex_usage.CodexUsageWidget"
     options:
-      label: "CODEX {primary_remaining}%"
-      label_alt: "CODEX {secondary_window} {secondary_remaining}%"
-      codex_path: "__CODEX_CLI__"
+      label: '<span class="widget-name">Codex</span><span class="allowance">{primary_window} {primary_remaining}%</span><span class="credit-balance">{credits} credits</span><span class="stale">{stale}</span>'
+      label_alt: '<span class="widget-name">Codex</span><span class="allowance">Resets in {primary_reset}</span><span class="credit-balance">{credits} credits</span><span class="stale">{stale}</span>'
+      codex_path: "__CODEX_USAGE_COMMAND__"
       update_interval: 60
-      cache_ttl: 120
+      cache_ttl: 30
       timeout: 15
-      show_token_usage: true
+      show_token_usage: false
       stale_icon: "!"
       progress_bar:
-        enabled: true
-        progress_type: "linear_horizontal"
-        size: 28
-        thickness: 4
-        radius: 2
-        color: "#8eafaa"
-        background_color: "#2b363b"
-        position: "left"
-        animation: true
+        enabled: false
       callbacks:
         on_left: "toggle_menu"
         on_middle: "refresh"
         on_right: "toggle_label"
       menu:
-        blur: true
+        blur: false
         round_corners: true
         round_corners_type: small
         border_color: "#303b40"
@@ -326,9 +318,9 @@ widgets:
         direction: up
         offset_top: 6
         offset_left: 0
-        show_overview: true
-        show_models: true
-        show_activity: true
+        show_overview: false
+        show_models: false
+        show_activity: false
         show_resets: true
         show_details: true
 

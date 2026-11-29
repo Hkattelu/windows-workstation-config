@@ -259,7 +259,6 @@
 .cpu-widget,
 .memory-widget,
 .gpu-widget,
-.codex-usage,
 .dnd-widget,
 .microphone-widget,
 .volume-widget,
@@ -272,7 +271,6 @@
 .cpu-widget .label,
 .memory-widget .label,
 .gpu-widget .label,
-.codex-usage .label,
 .dnd-widget .label,
 .microphone-widget .label,
 .volume-widget .label,
@@ -283,8 +281,40 @@
   font-weight: 600;
 }
 
-.codex-usage .progress-container {
-  margin-right: 6px;
+.codex-usage {
+  padding: 0 8px;
+  background-color: var(--surface);
+  border-color: var(--border);
+}
+
+.codex-usage .widget-name {
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.codex-usage .allowance,
+.codex-usage .credit-balance {
+  font-family: "Cascadia Mono", "Consolas";
+  font-size: 11px;
+}
+
+.codex-usage .allowance {
+  color: var(--text-dim);
+  margin-left: 8px;
+}
+
+.codex-usage .credit-balance {
+  color: #c4ddd6;
+  background-color: #223532;
+  border-radius: 4px;
+  margin-left: 8px;
+  padding: 2px 5px;
+}
+
+.codex-usage .stale {
+  color: #f4c583;
+  margin-left: 4px;
 }
 
 .dnd-widget .icon.status-disabled,
@@ -377,57 +407,99 @@ QToolTip,
 }
 
 .codex-usage-menu {
-  min-width: 340px;
+  min-width: 300px;
   color: var(--text);
   background-color: var(--surface-raised);
   border: 1px solid var(--border-strong);
-  border-radius: 8px;
+  border-radius: 9px;
 }
 
 .codex-usage-menu .header,
 .codex-usage-menu .section,
 .codex-usage-menu .page-nav {
   border-bottom: 1px solid var(--border);
+  padding: 10px 14px;
 }
 
 .codex-usage-menu .header {
-  padding: 9px 14px;
+  background-color: var(--surface);
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
 }
 
-.codex-usage-menu .header .text,
-.codex-usage-menu .period-value,
+.codex-usage-menu .header .text {
+  font-size: 15px;
+  font-weight: 700;
+}
+
 .codex-usage-menu .page-indicator {
+  color: var(--text-dim);
+  font-size: 11px;
+}
+
+.codex-usage-menu .page-nav {
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+
+.codex-usage-menu .page-stack {
+  min-height: 168px;
+  max-height: 168px;
+}
+
+.codex-usage-menu .page {
+  padding: 12px 14px;
+}
+
+.codex-usage-menu .page.resets {
+  padding: 8px 14px;
+}
+
+.codex-usage-menu .section .title,
+.codex-usage-menu .section-title {
   color: var(--text);
   font-weight: 700;
 }
 
-.codex-usage-menu .section,
-.codex-usage-menu .page {
-  padding: 9px 14px;
+.codex-usage-menu .section .title {
+  margin-bottom: 7px;
 }
 
-.codex-usage-menu .section .title,
-.codex-usage-menu .section-title,
-.codex-usage-menu .activity-title,
-.codex-usage-menu .period-name,
+.codex-usage-menu .section .stats {
+  margin-top: 6px;
+}
+
+.codex-usage-menu .section .timing {
+  margin-top: 4px;
+}
+
+.codex-usage-menu .header .refresh-status,
+.codex-usage-menu .section .used,
+.codex-usage-menu .section .reset,
+.codex-usage-menu .section .date,
 .codex-usage-menu .details .name,
-.codex-usage-menu .details .value {
+.codex-usage-menu .reset-credits-count,
+.codex-usage-menu .reset-credit-expiration,
+.codex-usage-menu .empty-state {
   color: var(--text-dim);
+  font-size: 11px;
 }
 
-.codex-usage-menu .section .progress,
-.codex-usage-menu .model-bar,
-.codex-usage-menu .heatmap .cell {
-  background-color: var(--border);
+.codex-usage-menu .section .remaining {
+  color: #c4ddd6;
+  font-weight: 700;
 }
 
-.codex-usage-menu .section .progress .fill,
-.codex-usage-menu .model-bar .fill,
-.codex-usage-menu .heatmap .cell.level-1,
-.codex-usage-menu .heatmap .cell.level-2,
-.codex-usage-menu .heatmap .cell.level-3,
-.codex-usage-menu .heatmap .cell.level-4 {
+.codex-usage-menu .section .progress {
+  background-color: var(--border-strong);
+  border-radius: 3px;
+  min-height: 6px;
+  max-height: 6px;
+}
+
+.codex-usage-menu .section .progress .fill {
   background-color: var(--active-accent);
+  border-radius: 3px;
 }
 
 .codex-usage-menu .section .progress.low .fill {
@@ -445,6 +517,24 @@ QToolTip,
 .codex-usage-menu .section .remaining.critical,
 .codex-usage-menu .details .error {
   color: var(--danger);
+}
+
+.codex-usage-menu .details .credits {
+  color: #c4ddd6;
+  font-family: "Cascadia Mono", "Consolas";
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.codex-usage-menu .details .status.stale {
+  color: #f4c583;
+}
+
+.codex-usage-menu .reset-credit-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 2px 8px;
 }
 
 .cpu-popup .header,
@@ -522,7 +612,7 @@ QToolTip,
   border-radius: 8px;
 }
 
-/* Bluetooth and Codex popup contrast. */
+/* Bluetooth popup contrast. */
 .bluetooth-menu {
   color: #e3e9e6;
   background-color: #1a2227;
@@ -610,54 +700,32 @@ QToolTip,
 
 .bluetooth-menu .bluetooth-item .icon,
 .bluetooth-menu .bluetooth-item .battery-icon,
-.bluetooth-menu .footer .scan-icon,
-.codex-usage-menu .header .refresh,
-.codex-usage-menu .page-button,
-.codex-usage-menu .month-nav {
+.bluetooth-menu .footer .scan-icon {
   font-family: "Segoe MDL2 Assets";
   color: #e3e9e6;
 }
 
 .codex-usage-menu .header .refresh,
-.codex-usage-menu .page-button,
-.codex-usage-menu .month-nav {
-  background-color: #283338;
-  border: 1px solid #52615f;
+.codex-usage-menu .page-button {
+  font-family: "Segoe MDL2 Assets";
+  color: var(--text);
+  background-color: var(--surface-hover);
+  border: 1px solid var(--border-strong);
   border-radius: 4px;
   min-width: 26px;
   min-height: 26px;
 }
 
 .codex-usage-menu .header .refresh:hover,
-.codex-usage-menu .page-button:hover,
-.codex-usage-menu .month-nav:hover {
-  background-color: #3c494f;
+.codex-usage-menu .page-button:hover {
+  background-color: var(--border-strong);
 }
 
-.codex-usage-menu .page-button:disabled,
-.codex-usage-menu .month-nav:disabled {
-  color: #899693;
+.codex-usage-menu .page-button:disabled {
+  color: var(--text-faint);
 }
 
-.codex-usage-menu .section .used,
-.codex-usage-menu .section .remaining,
-.codex-usage-menu .section .reset,
-.codex-usage-menu .section .date,
-.codex-usage-menu .refresh-status,
-.codex-usage-menu .empty-state,
-.codex-usage-menu .model-name,
-.codex-usage-menu .model-value,
-.codex-usage-menu .month-label,
-.codex-usage-menu .heatmap .weekday,
-.codex-usage-menu .history-note,
-.codex-usage-menu .reset-credits-count,
-.codex-usage-menu .reset-credit-title,
-.codex-usage-menu .reset-credit-expiration {
-  color: #d2dcd8;
-}
-
-.bluetooth-menu .error-message,
-.codex-usage-menu .details .error {
+.bluetooth-menu .error-message {
   color: #ffc9cb;
   background-color: #702e34;
 }
@@ -750,9 +818,6 @@ QToolTip,
 .cpu-popup .graph-title, .memory-popup .graph-title, .gpu-popup .graph-title { padding: 4px 12px; }
 .cpu-popup .graph-container, .memory-popup .graph-container, .gpu-popup .graph-container { padding: 0 12px 4px 12px; }
 .cpu-popup .stats, .memory-popup .stats, .gpu-popup .stats { padding: 4px 7px 9px 7px; }
-.codex-usage-menu .header { padding: 12px 16px; }
-.codex-usage-menu .section, .codex-usage-menu .page { padding: 12px 16px; }
-.codex-usage-menu .page-nav { padding: 7px 16px; }
 .media-lite-menu .header { padding: 16px 16px 0 16px; }
 .media-lite-menu .controls { padding: 16px; }
 .media-lite-menu .artist { margin-top: 4px; margin-bottom: 12px; }

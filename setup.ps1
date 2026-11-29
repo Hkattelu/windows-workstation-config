@@ -166,7 +166,9 @@ $autoHotkey = Resolve-Executable 'AutoHotkey64.exe' @(
     (Join-Path $env:LOCALAPPDATA 'Minimal Desktop\WindowsKeyLauncher\Runtime\AutoHotkey64.exe')
 )
 
-$codex = Resolve-Executable 'codex.exe'
+$codex = Resolve-Executable 'codex.exe' @(
+    (Join-Path $env:LOCALAPPDATA 'Programs\OpenAI\Codex\bin\codex.exe')
+)
 if (-not $codex) {
     $codexRoot = Join-Path $env:LOCALAPPDATA 'OpenAI\Codex\bin'
     if (Test-Path -LiteralPath $codexRoot) {
@@ -180,16 +182,17 @@ if (-not $codex) {
 }
 
 $yasbcTemplateValue = if ($yasbc) { $yasbc.Replace('\', '/') } else { 'yasbc.exe' }
-$codexTemplateValue = $codex.Replace('\', '/')
 
 Write-Step 'Applying YASB and GlazeWM'
 $yasbConfigDir = Join-Path $env:USERPROFILE '.config\yasb'
 $glazeConfigDir = Join-Path $env:USERPROFILE '.glzr\glazewm'
 $yasbConfig = Join-Path $yasbConfigDir 'config.yaml'
 $glazeConfig = Join-Path $glazeConfigDir 'config.yaml'
+$codexProxyInstaller = Join-Path $repoRoot 'yasb\Install-CodexUsageProxy.ps1'
+$codexWidgetCommand = & $codexProxyInstaller -ConfigDirectory $yasbConfigDir -CodexPath $codex
 
 Write-TemplatedFile (Join-Path $repoRoot 'yasb\config.yaml') $yasbConfig @{
-    '__CODEX_CLI__' = $codexTemplateValue
+    '__CODEX_USAGE_COMMAND__' = $codexWidgetCommand.Replace('\', '/')
 }
 Write-TemplatedFile (Join-Path $repoRoot 'yasb\styles.css') (Join-Path $yasbConfigDir 'styles.css')
 Write-TemplatedFile (Join-Path $repoRoot 'glazewm\config.yaml') $glazeConfig @{

@@ -27,7 +27,7 @@ Workspace shortcuts use left Alt so right Alt/AltGr remains available:
 
 The YASB bar replaces the visible Windows taskbar. Its two workflow widgets are:
 
-- `CODEX`: remaining allowance at a glance. Left-click opens details, middle-click refreshes, and right-click switches limit windows.
+- Codex shows the time window, the percentage of included usage remaining, and the available credit balance. Left-click opens usage details and any banked resets. Middle-click refreshes. Right-click switches the allowance label to the reset countdown.
 - `FOCUS`: Windows Do Not Disturb. Left-click toggles it, middle-click reveals the state name, and right-click cycles Off → Priority → Alarms.
 
 The bar includes `WIFI` for Windows Wi-Fi settings, `BT` for the Bluetooth
@@ -77,7 +77,7 @@ The script backs up every overwritten settings file beside the original, resolve
 
 ## Codex widget requirement
 
-The Codex widget uses the installed Codex CLI and its existing ChatGPT login. No authentication file is stored here. If the widget displays `--` on the laptop, install/open Codex, sign in once, then middle-click the widget to refresh.
+The Codex widget uses the installed Codex CLI and its existing ChatGPT login. Setup builds a small adapter with Windows .NET Framework so YASB can display the decimal credit balance returned by Codex. The adapter runs the CLI's app server over standard I/O and leaves authentication to Codex. If the entire widget shows dashes, open Codex, sign in, and middle-click the widget to refresh. The credit field can also be unavailable independently of the allowance.
 
 
 ## Layout
