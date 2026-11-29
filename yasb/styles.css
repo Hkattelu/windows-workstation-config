@@ -293,23 +293,11 @@
   font-weight: 650;
 }
 
-.codex-usage .allowance,
-.codex-usage .credit-balance {
+.codex-usage .allowance {
   font-family: "Cascadia Mono", "Consolas";
   font-size: 11px;
-}
-
-.codex-usage .allowance {
   color: var(--text-dim);
   margin-left: 8px;
-}
-
-.codex-usage .credit-balance {
-  color: #c4ddd6;
-  background-color: #223532;
-  border-radius: 4px;
-  margin-left: 8px;
-  padding: 2px 5px;
 }
 
 .codex-usage .stale {

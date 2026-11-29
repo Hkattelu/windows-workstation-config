@@ -27,7 +27,7 @@ Workspace shortcuts use left Alt so right Alt/AltGr remains available:
 
 The YASB bar replaces the visible Windows taskbar. Its two workflow widgets are:
 
-- Codex shows the time window, the percentage of included usage remaining, and the available credit balance. Left-click opens usage details and any banked resets. Middle-click refreshes. Right-click switches the allowance label to the reset countdown.
+- Codex shows the time window and the percentage of included usage remaining. Left-click opens the credit balance, reset timing, and any banked resets. Middle-click refreshes.
 - `FOCUS`: Windows Do Not Disturb. Left-click toggles it, middle-click reveals the state name, and right-click cycles Off → Priority → Alarms.
 
 The bar includes `WIFI` for Windows Wi-Fi settings, `BT` for the Bluetooth
