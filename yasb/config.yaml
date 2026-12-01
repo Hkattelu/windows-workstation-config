@@ -209,7 +209,7 @@ widgets:
       show_only_visible: false
       strict_filtering: true
       monitor_exclusive: true
-      hide_empty: false
+      hide_empty: true
       animation:
         enabled: true
         duration: 180
@@ -496,7 +496,7 @@ widgets:
   clock:
     type: "yasb.clock.ClockWidget"
     options:
-      label: "{%H:%M  ·  %d %b}"
+      label: "{%H:%M  %#d %b}"
       label_alt: "{%A, %d %B %Y}"
       tooltip: true
       update_interval: 1000

@@ -262,6 +262,7 @@
 .dnd-widget,
 .microphone-widget,
 .volume-widget,
+.bluetooth-widget,
 .clock-widget,
 .systray {
   background-color: var(--surface);
@@ -274,6 +275,7 @@
 .dnd-widget .label,
 .microphone-widget .label,
 .volume-widget .label,
+.bluetooth-widget .label,
 .clock-widget .label {
   color: var(--text-dim);
   font-family: "Cascadia Mono", "Consolas";
