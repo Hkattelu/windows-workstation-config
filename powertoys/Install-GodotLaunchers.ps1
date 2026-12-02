@@ -11,12 +11,12 @@ if (!(Test-Path -LiteralPath $GodotPath -PathType Leaf)) {
 
 $programs = [Environment]::GetFolderPath('Programs')
 $shell = New-Object -ComObject WScript.Shell
-function Install-Shortcut($name, $target, $arguments, $directory) {
+function Install-Shortcut($name, $target, $arguments, $directory, $icon = $GodotPath) {
   $shortcut = $shell.CreateShortcut((Join-Path $programs "$name.lnk"))
   $shortcut.TargetPath = $target
   $shortcut.Arguments = $arguments
   $shortcut.WorkingDirectory = $directory
-  $shortcut.IconLocation = "$GodotPath,0"
+  $shortcut.IconLocation = "$icon,0"
   $shortcut.Save()
 }
 
@@ -37,7 +37,9 @@ foreach ($folder in @('death-by-deadline', 'channel-rat')) {
     $play = Join-Path $project 'tools\play-current.ps1'
     if (Test-Path -LiteralPath $play) {
       $ps = Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe'
-      Install-Shortcut 'House Party' $ps "-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$play`" -MainPlaythrough" $project
+      $icon = Join-Path $project 'assets\branding\house-party.ico'
+      if (!(Test-Path -LiteralPath $icon -PathType Leaf)) { $icon = $GodotPath }
+      Install-Shortcut 'House Party' $ps "-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$play`" -MainPlaythrough" $project $icon
     }
   }
 }
