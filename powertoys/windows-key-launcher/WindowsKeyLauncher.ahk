@@ -17,6 +17,11 @@ WinPresses := Map()
 ~*LWin Up::EndWinTap("LWin", A_PriorKey)
 ~*RWin Up::EndWinTap("RWin", A_PriorKey)
 
+; The project picker uses Ctrl+R for Run Project. Match the editor's F5 key.
+#HotIf WinActive("Godot Engine - Project Manager ahk_class Engine")
+F5::Send "^r"
+#HotIf
+
 BeginWinTap(key) {
     global WinPresses
     if !WinPresses.Has(key) {

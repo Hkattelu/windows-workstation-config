@@ -39,7 +39,7 @@ bars:
       round_corners: false
       border_color: "None"
     window_flags:
-      always_on_top: true
+      always_on_top: false
       windows_app_bar: true
       hide_on_fullscreen: true
       auto_hide: false
@@ -104,7 +104,7 @@ bars:
     window_flags:
       always_on_top: true
       windows_app_bar: true
-      hide_on_fullscreen: false
+      hide_on_fullscreen: true
       auto_hide: false
     dimensions:
       width: "100%"

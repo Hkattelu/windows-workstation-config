@@ -114,7 +114,7 @@ keybindings:
     bindings: ['lalt+lshift+lctrl+4']
   - commands: [toggle-floating]
     bindings: ['lalt+lshift+space']
-  - commands: [toggle-fullscreen]
+  - commands: ['toggle-fullscreen --maximized=false --shown-on-top=true']
     bindings: ['lalt+lshift+f']
   - commands: [wm-toggle-pause]
     bindings: ['lalt+lshift+p']

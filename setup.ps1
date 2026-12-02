@@ -242,6 +242,7 @@ Write-TemplatedFile (Join-Path $repoRoot 'discord-window\KeepDiscordAboveBar.ahk
 Write-TemplatedFile (Join-Path $repoRoot 'discord-window\RestoreDiscordBounds.ps1') (Join-Path $discordBoundsDir 'RestoreDiscordBounds.ps1')
 
 Write-Step 'Creating Startup and Start menu shortcuts'
+& (Join-Path $repoRoot 'powertoys\Install-GodotLaunchers.ps1') -CodePath $CodePath
 $startup = [Environment]::GetFolderPath('Startup')
 $startMenu = Join-Path $env:APPDATA 'Microsoft\Windows\Start Menu\Programs\Minimal Desktop'
 
