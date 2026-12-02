@@ -32,7 +32,9 @@ foreach ($folder in @('death-by-deadline', 'channel-rat')) {
     [IO.File]::AppendAllText($projectList, "`n$section`n`nfavorite=false`n")
   }
   if ($folder -eq 'death-by-deadline') {
-    Install-Shortcut 'Death by Deadline Fullscreen' $GodotPath "--fullscreen --path `"$project`"" $project
+    $icon = Join-Path $project 'icon.ico'
+    if (!(Test-Path -LiteralPath $icon -PathType Leaf)) { $icon = $GodotPath }
+    Install-Shortcut 'Death by Deadline Fullscreen' $GodotPath "--fullscreen --path `"$project`"" $project $icon
   } else {
     $play = Join-Path $project 'tools\play-current.ps1'
     if (Test-Path -LiteralPath $play) {
